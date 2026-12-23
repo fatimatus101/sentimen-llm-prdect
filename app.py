@@ -134,35 +134,6 @@ def mcnemar_table(df, y_true):
 
 
 
-# ----------------------------- prediksi lewat API Hugging Face (demo) ------
-HF_MODELS = {"Qwen2.5-7B": "Qwen/Qwen2.5-7B-Instruct",
-             "DeepSeek-R1-Distill-7B": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
-             "Gemma-2-2B": "google/gemma-2-2b-it"}
-
-
-def parse_label(text: str) -> str:
-    """Sama dengan inference.py: buang blok <think>, ambil 'posit'/'negat' pertama, selain itu Unknown."""
-    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.DOTALL).lower()
-    m_ = re.search(r"posit|negat", text)
-    return "Unknown" if m_ is None else ("Positive" if m_.group(0) == "posit" else "Negative")
-
-
-def hf_token():
-    try:
-        return st.secrets["HF_TOKEN"]
-    except Exception:
-        return None
-
-
-def predict_hf(model_id: str, prompt: str, token: str, panjang: int):
-    """Panggil model lewat Hugging Face Inference Providers. Mengembalikan (label, keluaran mentah)."""
-    from huggingface_hub import InferenceClient
-    client = InferenceClient(api_key=token)
-    out = client.chat_completion(model=model_id, messages=[{"role": "user", "content": prompt}],
-                                 max_tokens=panjang, temperature=0.01)
-    raw = out.choices[0].message.content or ""
-    return parse_label(raw), raw.strip()
-
 # ----------------------------- halaman -------------------------------------
 st.set_page_config(page_title="SentimenLLM · PRDECT-ID", layout="wide")
 
@@ -286,7 +257,7 @@ st.markdown(f"""
 </div>
 """.replace(f"{len(df) * 9:,}", f"{len(df) * 9:,}".replace(",", ".")), unsafe_allow_html=True)
 
-t1, ts, tp, t2, t3, t4 = st.tabs(["Cari ulasan", "Skenario", "Coba prediksi", "Hasil", "Uji statistik", "Contoh penggunaan"])
+t1, ts, t2, t3, t4 = st.tabs(["Cari ulasan", "Skenario", "Hasil", "Uji statistik", "Contoh penggunaan"])
 
 # ----------------------------- 1. cari ulasan (kueri) ----------------------
 with t1:
@@ -378,43 +349,6 @@ with ts:
             st.code(build_prompt(ulasan.strip().lower(), SCENARIOS[skey][1]), language="text", wrap_lines=True)
     st.caption("Few-shot tidak selalu lebih baik: pada DeepSeek, 5-shot justru turun signifikan; pada Qwen dan Gemma "
                "selisihnya kecil dan tidak signifikan.")
-
-# ----------------------------- 1c. coba prediksi (demo) --------------------
-with tp:
-    st.markdown('<div class="card" style="background:@SOFT@;border-color:@SOFT@"><b>Demo, bukan hasil eksperimen.</b> '
-                'Teks dikirim ke server Hugging Face (Inference Providers). Cara menjalankan model di sana berbeda '
-                'dari eksperimen (Colab, 4-bit, probabilitas dari logit), sehingga hasilnya bisa berbeda dan tidak '
-                'dipakai untuk angka laporan.</div>'.replace("@SOFT@", C["SOFT"]), unsafe_allow_html=True)
-    token = hf_token()
-    teks_in = st.text_area("Tulis ulasan produk", "barangnya bagus, pengiriman cepat, penjual ramah", height=90,
-                           key="demo_text")
-    c1_, c2_ = st.columns(2)
-    model_demo = c1_.selectbox("Model", list(HF_MODELS), key="demo_model")
-    skenario_demo = c2_.selectbox("Skenario prompt", [v[0] for v in SCENARIOS.values()], index=1, key="demo_scen")
-    stype_demo = {v[0]: v[1] for v in SCENARIOS.values()}[skenario_demo]
-    if not token:
-        st.info("Fitur ini butuh token Hugging Face. Tambahkan `HF_TOKEN` di Streamlit Cloud: "
-                "**Settings → Secrets**, isi `HF_TOKEN = \"hf_...\"`. Token tidak boleh ditaruh di GitHub.")
-    if st.button("Prediksi", disabled=not token or not teks_in.strip(), type="primary"):
-        prompt = build_prompt(teks_in.strip().lower(), stype_demo)
-        panjang = 400 if "DeepSeek" in model_demo else 12        # DeepSeek menulis <think> dulu
-        with st.spinner("Menghubungi server model..."):
-            try:
-                label, raw = predict_hf(HF_MODELS[model_demo], prompt, token, panjang)
-                tag = "pos" if label == "Positive" else ("neg" if label == "Negative" else "")
-                st.markdown(f'<div class="card"><div class="meta"><span class="tag {tag}">{label}</span>'
-                            f'<span>{model_demo} · {skenario_demo}</span></div>'
-                            f'<p class="rv" style="margin:0">Keluaran mentah: <code>{html.escape(raw[:300])}</code></p></div>',
-                            unsafe_allow_html=True)
-                if "DeepSeek" in model_demo and label == "Unknown":
-                    st.caption("DeepSeek-R1 menulis proses berpikir (<think>) dulu; di eksperimen blok itu dikosongkan, "
-                               "di sini tidak bisa. Hasil Unknown wajar pada demo ini.")
-            except Exception as e:                                # model tidak tersedia / kuota habis / token salah
-                st.error("Prediksi gagal. Kemungkinan: model ini tidak tersedia lewat API, kuota gratis habis, "
-                         "token salah, atau model *gated* (Gemma) belum disetujui lisensinya di akun Hugging Face.")
-                st.caption(f"Detail teknis: {type(e).__name__}: {str(e)[:200]}")
-        with st.expander("Lihat prompt yang dikirim"):
-            st.code(prompt, language="text", wrap_lines=True)
 
 # ----------------------------- 2. hasil ------------------------------------
 with t2:
