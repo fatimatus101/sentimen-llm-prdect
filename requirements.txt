@@ -1,4 +1,3 @@
-# Dependensi dashboard Streamlit (tanpa torch/transformers; tidak butuh GPU)
 streamlit>=1.50
 numpy>=1.24
 pandas>=2.0
@@ -7,3 +6,4 @@ scikit-learn>=1.3
 statsmodels>=0.14
 matplotlib>=3.7
 seaborn>=0.12
+huggingface_hub>=0.24
