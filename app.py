@@ -191,6 +191,8 @@ div[data-testid="stCodeBlock"] code, .stCodeBlock code { color:@CODEFG@ !importa
 /* ---- navigasi atas ---- */
 .brand svg { flex:none; }
 .navline { border-bottom:1px solid @LINE@; margin: 2px 0 4px; }
+.st-key-page { width:100% !important; display:flex; justify-content:flex-end; }
+.st-key-page [data-testid="stRadio"], .st-key-page [role="radiogroup"] { width:auto; }
 .st-key-page [role="radiogroup"] { gap:2px; justify-content:flex-end; flex-wrap:wrap; }
 .st-key-page [data-testid="stRadioOption"] { padding:7px 14px; border-radius:999px; margin:0 !important; cursor:pointer; }
 .st-key-page [data-testid="stRadioOption"] > div > div:first-child:not([data-testid="stMarkdownContainer"]) { display:none !important; }
@@ -238,7 +240,7 @@ div[data-testid="stCodeBlock"] code, .stCodeBlock code { color:@CODEFG@ !importa
 .ph h2 { font-size:1.7rem; font-weight:700; letter-spacing:-.02em; margin:22px 0 4px; padding:0 !important; }
 .ph p { color:@MUTED@; margin:0 0 10px; }
 @media (max-width: 780px) { .block-container{padding-left:1.1rem !important; padding-right:1.1rem !important;} .hero2{padding-top:28px;} .hero2 p{font-size:1.02rem;} .steps{grid-template-columns:repeat(2,1fr);} .grid3,.grid2{grid-template-columns:1fr;}
-  .hero2 h1{font-size:2.1rem;} .st-key-page [role="radiogroup"]{justify-content:flex-start;} .vis{max-width:300px;} .fl{font-size:.74rem;padding:6px 9px;} }
+  .hero2 h1{font-size:2.1rem;} .st-key-page{justify-content:flex-start;} .st-key-page [role="radiogroup"]{justify-content:flex-start;} .vis{max-width:300px;} .fl{font-size:.74rem;padding:6px 9px;} }
 </style>
 """
 for k, v in C.items():
@@ -305,7 +307,7 @@ BRAND_SVG = ('<svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" h
              'fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'
              '<path d="M11.5 13.5l2.2 2.2 4.3-4.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" '
              'stroke-linejoin="round"/></svg>')
-nav_l, nav_r = st.columns([1, 2.7], vertical_alignment="center")
+nav_l, nav_r = st.columns([1, 3], vertical_alignment="center")
 nav_l.markdown(f'<div class="brand">{BRAND_SVG}<span>Sentimen<b>LLM</b></span></div>', unsafe_allow_html=True)
 nav_r.radio("Halaman", PAGES, key="page", horizontal=True, label_visibility="collapsed")
 st.markdown('<div class="navline"></div>', unsafe_allow_html=True)
