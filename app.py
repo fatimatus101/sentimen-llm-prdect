@@ -143,7 +143,7 @@ CSS = """
 html, body, [class*="css"], .stApp { font-family: 'Inter', system-ui, sans-serif; }
 .stApp { background: @BG@; color: @INK@; }
 header[data-testid="stHeader"], #MainMenu, footer { visibility: hidden; height: 0; }
-.block-container { max-width: 1080px; padding-top: 0 !important; padding-bottom: 3rem; }
+.block-container { max-width: 1600px; padding-top: 0 !important; padding-bottom: 3rem; padding-left: 3.5rem !important; padding-right: 3.5rem !important; }
 .nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0;
        border-bottom:1px solid @LINE@; margin-bottom: 8px; }
 .brand { font-weight:700; font-size:1.05rem; letter-spacing:-.01em; display:flex; align-items:center; gap:10px; }
@@ -187,6 +187,58 @@ div[data-testid="stCodeBlock"] code, .stCodeBlock code { color:@CODEFG@ !importa
 .foot { color:@MUTED@; font-size:.85rem; border-top:1px solid @LINE@; margin-top:40px; padding-top:16px; }
 @media (max-width: 780px) { .stats{grid-template-columns:repeat(2,1fr);} .hero h1{font-size:2rem;}
   .preds{grid-template-columns:110px repeat(3,1fr);} }
+
+/* ---- navigasi atas ---- */
+.brand svg { flex:none; }
+.navline { border-bottom:1px solid @LINE@; margin: 2px 0 4px; }
+.st-key-page [role="radiogroup"] { gap:2px; justify-content:flex-end; flex-wrap:wrap; }
+.st-key-page [data-testid="stRadioOption"] { padding:7px 14px; border-radius:999px; margin:0 !important; cursor:pointer; }
+.st-key-page [data-testid="stRadioOption"] > div > div:first-child:not([data-testid="stMarkdownContainer"]) { display:none !important; }
+.st-key-page [data-testid="stRadioOption"] p { font-weight:600; font-size:.92rem; color:@MUTED@; margin:0; }
+.st-key-page [data-testid="stRadioOption"]:hover p { color:@GREEN@; }
+.st-key-page [data-testid="stRadioOption"][data-selected="true"] { background:@SOFT@; }
+.st-key-page [data-testid="stRadioOption"][data-selected="true"] p { color:@GREEN@; }
+/* ---- tombol utama ---- */
+.stButton button[kind="primary"] { background:@GREEN@; color:#fff; border:1px solid @GREEN@; border-radius:999px; font-weight:600; padding:.55rem 1rem; }
+.stButton button[kind="primary"]:hover { background:#17573A; border-color:#17573A; color:#fff; }
+.stButton button[kind="primary"] p { color:#fff; }
+.stButton button[kind="secondary"] { padding:.55rem 1rem; }
+/* ---- beranda ---- */
+.hero2 { padding: 56px 0 10px; }
+.badge { display:inline-block; padding:6px 12px; border-radius:999px; background:@SOFT@; color:@GREEN@; font-weight:600;
+         font-size:.8rem; border:1px solid #D3E6CF; margin-bottom:16px; }
+.hero2 h1 { font-size:3.7rem; line-height:1.05; letter-spacing:-.035em; font-weight:800; margin:0 0 20px; max-width:1000px; }
+.hero2 h1 em { font-style:normal; color:@GREEN@; }
+.hero2 p { color:@MUTED@; font-size:1.2rem; line-height:1.65; margin:0 0 20px; max-width:760px; }
+.vis { position:relative; width:100%; max-width:390px; aspect-ratio:1; margin:10px auto; }
+.donut { position:absolute; inset:7%; border-radius:50%; display:flex; align-items:center; justify-content:center;
+         box-shadow:0 18px 50px rgba(31,107,69,.18); }
+.hole { width:64%; height:64%; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.hole .big { font-size:2.6rem; font-weight:800; letter-spacing:-.03em; color:@GREEN@; line-height:1; }
+.hole .sm { color:@MUTED@; font-size:.85rem; margin-top:4px; }
+.fl { position:absolute; background:#fff; border:1px solid @LINE@; border-radius:12px; padding:8px 12px; font-size:.82rem;
+      box-shadow:0 8px 24px rgba(23,38,30,.10); line-height:1.35; }
+.fl .sw { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+.fl small { display:block; color:@MUTED@; font-size:.74rem; }
+.fl b { font-weight:700; }
+.fl.f1 { top:2%; left:0; } .fl.f2 { top:2%; right:0; } .fl.f3 { bottom:6%; left:-2%; }
+.sec { margin:34px 0 14px; }
+.sec .ey { font-size:.74rem; letter-spacing:.12em; font-weight:700; color:@GREEN@; text-transform:uppercase; }
+.sec h2 { font-size:1.65rem; font-weight:700; letter-spacing:-.02em; margin:4px 0 0; padding:0 !important; }
+.steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.box { background:@SURFACE@; border:1px solid @LINE@; border-radius:14px; padding:18px 20px; }
+.box h4 { margin:0 0 6px; padding:0 !important; font-size:1.02rem; font-weight:700; }
+.box p { margin:0; color:@MUTED@; font-size:.9rem; line-height:1.55; }
+.box .num { width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%; background:@GREEN@; color:#fff;
+            font-weight:700; font-size:.85rem; margin-bottom:10px; }
+.box .big { font-size:1.9rem; font-weight:800; letter-spacing:-.02em; color:@GREEN@; line-height:1.1; margin-bottom:4px; }
+.box .mid { font-size:.78rem; font-weight:600; color:@MUTED@; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+.ph h2 { font-size:1.7rem; font-weight:700; letter-spacing:-.02em; margin:22px 0 4px; padding:0 !important; }
+.ph p { color:@MUTED@; margin:0 0 10px; }
+@media (max-width: 780px) { .block-container{padding-left:1.1rem !important; padding-right:1.1rem !important;} .hero2{padding-top:28px;} .hero2 p{font-size:1.02rem;} .steps{grid-template-columns:repeat(2,1fr);} .grid3,.grid2{grid-template-columns:1fr;}
+  .hero2 h1{font-size:2.1rem;} .st-key-page [role="radiogroup"]{justify-content:flex-start;} .vis{max-width:300px;} .fl{font-size:.74rem;padding:6px 9px;} }
 </style>
 """
 for k, v in C.items():
@@ -238,29 +290,108 @@ def idn(x, d=1):
     return f"{x:.{d}f}".replace(".", ",")
 
 
-# ----------------------------- header & hero -------------------------------
-st.markdown(f"""
-<div class="nav">
-  <div class="brand"><span class="dot"></span><span>Sentimen<b>LLM</b></span></div>
-</div>
-<div class="hero">
-  <h1>Klasifikasi sentimen ulasan e-commerce Indonesia, <em>dibandingkan secara terukur</em></h1>
-  <p>Tiga LLM terbuka diuji tanpa pelatihan pada 500 ulasan PRDECT-ID dengan prompt zero-shot,
-     3-shot, dan 5-shot. Cari ulasan, lihat prediksi tiap model, dan telusuri hasil statistiknya.</p>
-  <span class="pill">Qwen2.5-7B</span><span class="pill">DeepSeek-R1-Distill-7B</span><span class="pill">Gemma-2-2B</span>
-</div>
-<div class="stats">
-  <div class="stat"><div class="n">{len(df)}</div><div class="l">ulasan uji</div></div>
-  <div class="stat"><div class="n">9</div><div class="l">konfigurasi model × skenario</div></div>
-  <div class="stat"><div class="n">{len(df) * 9:,}</div><div class="l">prediksi dievaluasi</div></div>
-  <div class="stat"><div class="n">{idn(best['Accuracy'])}%</div><div class="l">akurasi terbaik · {html.escape(best['Model & Skenario'])}</div></div>
-</div>
-""".replace(f"{len(df) * 9:,}", f"{len(df) * 9:,}".replace(",", ".")), unsafe_allow_html=True)
+# ----------------------------- navigasi ------------------------------------
+PAGES = ["Beranda", "Cari ulasan", "Skenario", "Hasil", "Uji statistik", "Tentang"]
+if "page" not in st.session_state:
+    st.session_state["page"] = "Beranda"
 
-t1, ts, t2, t3, t4 = st.tabs(["Cari ulasan", "Skenario", "Hasil", "Uji statistik", "Contoh penggunaan"])
+
+def go(p_):
+    st.session_state["page"] = p_
+
+
+BRAND_SVG = ('<svg width="30" height="30" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#1F6B45"/>'
+             '<path d="M8 10.5A2.5 2.5 0 0 1 10.5 8h9a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H14l-4 3v-3a2.5 2.5 0 0 1-2-2.45z" '
+             'fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>'
+             '<path d="M11.5 13.5l2.2 2.2 4.3-4.3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" '
+             'stroke-linejoin="round"/></svg>')
+nav_l, nav_r = st.columns([1, 2.7], vertical_alignment="center")
+nav_l.markdown(f'<div class="brand">{BRAND_SVG}<span>Sentimen<b>LLM</b></span></div>', unsafe_allow_html=True)
+nav_r.radio("Halaman", PAGES, key="page", horizontal=True, label_visibility="collapsed")
+st.markdown('<div class="navline"></div>', unsafe_allow_html=True)
+page = st.session_state["page"]
+
+JUDUL = {
+    "Cari ulasan": ("Cari ulasan", "Telusuri ulasan uji dengan kata kunci dan lihat prediksi tiap model dan skenario."),
+    "Skenario": ("Skenario prompt", "Perbedaan zero-shot, 3-shot, dan 5-shot beserta hasilnya pada tiap model."),
+    "Hasil": ("Hasil evaluasi", "Metrik, grafik, confusion matrix, kurva ROC, dan selang kepercayaan."),
+    "Uji statistik": ("Uji statistik", "Apakah selisih akurasi antar konfigurasi benar-benar nyata?"),
+    "Tentang": ("Tentang", "Tentang proyek, cara memakai dashboard, dan cara mereproduksi hasilnya."),
+}
+if page != "Beranda":
+    jd, ds = JUDUL[page]
+    st.markdown(f'<div class="ph"><h2>{jd}</h2><p>{ds}</p></div>', unsafe_allow_html=True)
+
+
+# ----------------------------- beranda -------------------------------------
+def terbaik(model_label):
+    sub = rekap[rekap["Model & Skenario"].str.startswith(model_label + " - ")]
+    return sub.sort_values("Accuracy", ascending=False).iloc[0]
+
+
+def akurasi(model_label, skenario_label):
+    return float(rekap[rekap["Model & Skenario"] == f"{model_label} - {skenario_label}"]["Accuracy"].iloc[0])
+
+
+if page == "Beranda":
+    n_pos = int((df["Sentiment"] == "Positive").sum())
+    n_neg = len(df) - n_pos
+    pp = n_pos / len(df) * 100
+    bm, bs = best["Model & Skenario"].split(" - ")
+    qw, ds_, gm = (terbaik(MODEL_NAMES[k]) for k in ("Qwen", "DeepSeek", "Gemma"))
+
+    st.markdown("""<div class="hero2"><span class="badge">LLM · Zero-shot &amp; Few-shot</span>
+      <h1>Klasifikasi Sentimen Ulasan <em>E-Commerce Indonesia</em> dengan LLM</h1>
+      <p>Tiga LLM terbuka diuji tanpa pelatihan ulang pada ulasan produk PRDECT-ID dengan prompt zero-shot,
+      3-shot, dan 5-shot, lalu dibandingkan secara statistik.</p>
+      <div><span class="pill">Qwen2.5-7B</span><span class="pill">DeepSeek-R1-Distill-7B</span>
+      <span class="pill">Gemma-2-2B</span></div></div>""", unsafe_allow_html=True)
+    b1, b2, _sp = st.columns([1.1, 1.1, 4])
+    b1.button("Mulai cari ulasan  →", on_click=go, args=("Cari ulasan",), type="primary", width="stretch")
+    b2.button("Lihat performa model", on_click=go, args=("Hasil",), width="stretch")
+
+    st.markdown(f"""
+    <div class="stats">
+      <div class="stat"><div class="n">{len(df)}</div><div class="l">ulasan uji PRDECT-ID</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">model LLM terbuka</div></div>
+      <div class="stat"><div class="n">3</div><div class="l">skenario prompt</div></div>
+      <div class="stat"><div class="n">{idn(best['Accuracy'])}%</div><div class="l">akurasi terbaik · {html.escape(best['Model & Skenario'])}</div></div>
+    </div>
+
+    <div class="sec"><div class="ey">Alur analisis</div><h2>Cara kerja eksperimen</h2></div>
+    <div class="steps">
+      <div class="box"><div class="num">1</div><h4>Data</h4>
+        <p>{len(df)} ulasan uji PRDECT-ID ({n_pos} positif, {n_neg} negatif). Teks dibersihkan sebelum dimasukkan ke prompt.</p></div>
+      <div class="box"><div class="num">2</div><h4>Prompt</h4>
+        <p>Tiga skenario: zero-shot, 3-shot, dan 5-shot dengan contoh berlabel yang ditulis manual.</p></div>
+      <div class="box"><div class="num">3</div><h4>Inferensi</h4>
+        <p>Tiga LLM dijalankan dalam 4-bit tanpa pelatihan; jawaban dibaca sebagai Positive atau Negative.</p></div>
+      <div class="box"><div class="num">4</div><h4>Evaluasi</h4>
+        <p>Accuracy, macro-F1, AUC, selang kepercayaan, dan uji McNemar dengan koreksi Bonferroni.</p></div>
+    </div>
+
+    <div class="sec"><div class="ey">Temuan utama</div><h2>Apa yang kami temukan</h2></div>
+    <div class="grid3">
+      <div class="box"><div class="mid">Paling akurat</div><div class="big">{idn(qw['Accuracy'])}%</div>
+        <h4>Qwen2.5-7B</h4><p>Akurasi tertinggi pada {qw['Model & Skenario'].split(' - ')[1]}, dengan Macro-F1 {idn(qw['F1 (macro)'], 2)}%.</p></div>
+      <div class="box"><div class="mid">Kecil tapi setara</div><div class="big">{idn(gm['Accuracy'])}%</div>
+        <h4>Gemma-2-2B</h4><p>Hanya 2 miliar parameter, namun tidak berbeda signifikan dari Qwen2.5-7B.</p></div>
+      <div class="box"><div class="mid">Few-shot tidak selalu lebih baik</div>
+        <div class="big">{idn(akurasi(MODEL_NAMES['DeepSeek'], 'Zero-Shot'))}% → {idn(akurasi(MODEL_NAMES['DeepSeek'], '5-Shot'))}%</div>
+        <h4>DeepSeek-R1-Distill-7B</h4><p>Akurasi turun dari zero-shot ke 5-shot, dan penurunannya signifikan secara statistik.</p></div>
+    </div>
+
+    <div class="sec"><div class="ey">Model</div><h2>Tiga model yang diuji</h2></div>
+    <div class="grid3">
+      <div class="box"><h4>Qwen2.5-7B-Instruct</h4><p>7 miliar parameter, model instruksi umum. Terbaik: {idn(qw['Accuracy'])}%.</p></div>
+      <div class="box"><h4>DeepSeek-R1-Distill-Qwen-7B</h4><p>7 miliar parameter, hasil distilasi model penalaran. Terbaik: {idn(ds_['Accuracy'])}%.</p></div>
+      <div class="box"><h4>gemma-2-2b-it</h4><p>2 miliar parameter, model paling ringkas. Terbaik: {idn(gm['Accuracy'])}%.</p></div>
+    </div>
+    """, unsafe_allow_html=True)
+
 
 # ----------------------------- 1. cari ulasan (kueri) ----------------------
-with t1:
+if page == "Cari ulasan":
     st.markdown('<div class="section-note">Ketik kata kunci untuk mencari ulasan uji. Setiap hasil menampilkan '
                 'label sebenarnya dan prediksi 9 konfigurasi (✓ benar, ✗ salah; angka = keyakinan model pada label yang diprediksi).</div>',
                 unsafe_allow_html=True)
@@ -325,7 +456,7 @@ with t1:
         st.caption(f"Menampilkan {batas} dari {len(hasil)} hasil. Perkecil kata kunci atau naikkan batas tampilan.")
 
 # ----------------------------- 1b. skenario --------------------------------
-with ts:
+if page == "Skenario":
     st.markdown('<div class="section-note">Tiga skenario prompt diuji pada tiga model. Isi ulasan di bawah untuk melihat '
                 'prompt yang dikirim pada tiap skenario; angka di bawahnya adalah hasil pada 500 ulasan uji.</div>',
                 unsafe_allow_html=True)
@@ -351,7 +482,7 @@ with ts:
                "selisihnya kecil dan tidak signifikan.")
 
 # ----------------------------- 2. hasil ------------------------------------
-with t2:
+if page == "Hasil":
     tab = rekap.drop(columns=["CM [[TN,FP],[FN,TP]]"]).set_index("Model & Skenario")
     st.dataframe(tab.style.format({"Accuracy": "{:.2f}", "Precision (macro)": "{:.2f}", "Recall (macro)": "{:.2f}",
                                    "F1 (macro)": "{:.2f}", "AUC": "{:.4f}"})
@@ -423,7 +554,7 @@ with t2:
     st.dataframe(ci.set_index("Model & Skenario"), width="stretch")
 
 # ----------------------------- 3. uji statistik ----------------------------
-with t3:
+if page == "Uji statistik":
     st.markdown(
         "Uji **McNemar exact** membandingkan dua konfigurasi pada ulasan yang sama: yang dihitung hanya ulasan tempat "
         "keduanya **berbeda** (satu benar, satu salah). Dengan 18 perbandingan, ambang signifikansi dikoreksi "
@@ -437,12 +568,24 @@ with t3:
                "nyata; kesimpulan memakai p-value ini.")
 
 # ----------------------------- 4. contoh penggunaan ------------------------
-with t4:
-    st.markdown('<div class="section-note">Cara memakai dashboard ini dan cara mereproduksi hasilnya.</div>',
-                unsafe_allow_html=True)
+if page == "Tentang":
+    st.markdown(f"""
+    <div class="grid2">
+      <div class="box"><h4>Tujuan</h4><p>Membandingkan prompt zero-shot, 3-shot, dan 5-shot pada tiga LLM terbuka untuk
+        klasifikasi sentimen ulasan produk e-commerce berbahasa Indonesia, tanpa melatih ulang model.</p></div>
+      <div class="box"><h4>Data</h4><p>PRDECT-ID: {len(df)} ulasan uji. Prediksi tiap ulasan disimpan sehingga dashboard
+        berjalan tanpa GPU.</p></div>
+      <div class="box"><h4>Evaluasi</h4><p>Accuracy, precision, recall, F1 macro, AUC, selang kepercayaan Wilson dan bootstrap,
+        serta uji McNemar exact dengan koreksi Bonferroni (18 perbandingan).</p></div>
+      <div class="box"><h4>Tim</h4><p>Fatimatus Zahroh, Intan Dwi Safrida, dan Agus Eko Minarno (pembimbing),
+        Informatika, Universitas Muhammadiyah Malang.
+        <a href="{CAPSULE_URL}" target="_blank" style="color:{C['GREEN']}">Capsule Code Ocean</a></p></div>
+    </div>
+    <div class="sec"><div class="ey">Panduan</div><h2>Cara memakai dan mereproduksi</h2></div>
+    """, unsafe_allow_html=True)
 
     st.markdown('<div class="code-title"><span>1</span>Cari ulasan di dashboard</div>', unsafe_allow_html=True)
-    st.markdown("Buka tab **Cari ulasan**, ketik kata kunci (atau klik contoh kueri), lalu atur filter.")
+    st.markdown("Buka halaman **Cari ulasan**, ketik kata kunci (atau klik contoh kueri), lalu atur filter.")
     st.table(pd.DataFrame({
         "Kueri": ["kecewa", "bagus + filter Negative", "rusak + ✓ hanya yang salah"],
         "Yang ditampilkan": ["Ulasan yang memuat “kecewa” beserta prediksi 9 konfigurasi",
@@ -474,7 +617,7 @@ for m in ["Qwen", "DeepSeek", "Gemma"]:
         print(f"{m:9s} {s:10s} acc={acc:.1f}  macroF1={f1:.2f}")''', language="python")
 
     st.markdown('<div class="code-title"><span>5</span>Lihat prompt tiap skenario</div>', unsafe_allow_html=True)
-    st.markdown("Buka tab **Skenario** untuk melihat prompt zero-shot, 3-shot, dan 5-shot beserta hasilnya.")
+    st.markdown("Buka halaman **Skenario** untuk melihat prompt zero-shot, 3-shot, dan 5-shot beserta hasilnya.")
     st.caption("Inferensi langsung membutuhkan GPU untuk memuat model 7B, sehingga tidak dijalankan di dashboard ini. "
                "Hasil di atas berasal dari eksperimen yang sudah selesai.")
 
